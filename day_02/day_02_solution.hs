@@ -33,8 +33,7 @@ walk xs = loop 0 xs 0
 -- getting the best possible next waypoints in order
 -- 0 -> 054321
 best_next :: Waypoint -> [Waypoint]
-best_next x = let (y:xs) = (`mod` 6) <$> (+x) <$> [0..5] 
-    in y: (reverse xs) 
+best_next x = (`mod` 6) <$> (+x) <$> reverse [1..6]
 
 
 
