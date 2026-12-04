@@ -3,7 +3,7 @@ import Data.Maybe (listToMaybe)
 import Data.List (transpose)
 import Data.List (nub)
 
--- Day 3 
+-- Day 4
 -- pt 1. - getting the shortest pattern that when repeated yields the result; accumulate for each line
 -- pt 2. - treat lines as one string by removing linebreaks and evaluate
 
@@ -12,7 +12,8 @@ slice :: Int -> String -> [String]
 slice _ [] = []
 slice n s = take n s : slice n (drop n s)
 
-
+-- transoposing the lists so we get a list of columns
+-- then checking if all the characters in the columns are the same - or if the columns are empty
 test :: [String] -> Bool
 test xs = let
     m = transpose xs
@@ -21,7 +22,7 @@ test xs = let
     where
         remove_wildcards = filter (/= '?')
 
-
+-- trying every size until one works out
 find_solution :: String -> Int
 find_solution s = loop s 1
     where 
