@@ -5,19 +5,19 @@ import Data.List (nub)
 
 -- Day 4
 -- pt 1. - getting the shortest pattern that when repeated yields the result; accumulate for each line
--- pt 2. - treat lines as one string by removing linebreaks and evaluate
+-- pt 2. - same treat lines as one single pattern by removing linebreaks
 
 
 slice :: Int -> String -> [String]
 slice _ [] = []
 slice n s = take n s : slice n (drop n s)
 
--- transoposing the lists so we get a list of columns
+-- transposing the lists so we get a list of columns
 -- then checking if all the characters in the columns are the same - or if the columns are empty
 test :: [String] -> Bool
 test xs = let
     m = transpose xs
-    matches = map ( (<= 1) . length . nub . remove_wildcards) m -- checking for length <= 1 because a substring of ?s would be reduced to empty
+    matches = map ( (<= 1) . length . nub . remove_wildcards) m -- checking for length <= 1 because a column of ?s would be reduced to empty
     in and matches
     where
         remove_wildcards = filter (/= '?')
